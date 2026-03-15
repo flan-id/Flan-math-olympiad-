@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Silabus Olimpiade</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f6fb;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:30px;
+}
+
+.page{
+display:none;
+animation:fade 0.4s;
+}
+
+.page.active{
+display:block;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(10px)}
+to{opacity:1}
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+padding:25px;
+border-radius:12px;
+color:white;
+text-align:center;
+cursor:pointer;
+transition:.25s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+.card i{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.back{
+margin-bottom:20px;
+cursor:pointer;
+color:#2563eb;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ddd;
+}
+
+th{
+background:#1e40af;
+color:white;
+}
+
+.search{
+margin-bottom:15px;
+}
+
+.search input{
+padding:10px;
+width:240px;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<!-- PAGE JENJANG -->
+
+<div id="pageJenjang" class="page active">
+
+<h1>Silabus Olimpiade</h1>
+
+<p>
+Silabus ini memberikan gambaran materi yang diujikan dalam
+<strong>Flan Mathematics Olympiad</strong>.
+</p>
+
+<h2>Pilih Jenjang</h2>
+
+<div class="grid">
+
+<div class="card" style="background:#3b82f6" onclick="openLevel('sd')">
+<i class="fa fa-school"></i>
+<h3>SD / MI</h3>
+</div>
+
+<div class="card" style="background:#22c55e" onclick="openLevel('smp')">
+<i class="fa fa-book"></i>
+<h3>SMP / MTs</h3>
+</div>
+
+<div class="card" style="background:#8b5cf6" onclick="openLevel('sma')">
+<i class="fa fa-user-graduate"></i>
+<h3>SMA / MA</h3>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PAGE LEVEL -->
+
+<div id="pageLevel" class="page">
+
+<div class="back" onclick="openPage('pageJenjang')">
+← Kembali
+</div>
+
+<h2>Pilih Level</h2>
+
+<div class="grid">
+
+<div class="card" style="background:#3b82f6" onclick="openMateri(1)">
+<i class="fa fa-star"></i>
+<h3>Level 1</h3>
+Young Explorer
+</div>
+
+<div class="card" style="background:#22c55e" onclick="openMateri(2)">
+<i class="fa fa-brain"></i>
+<h3>Level 2</h3>
+Rising Thinker
+</div>
+
+<div class="card" style="background:#6366f1" onclick="openMateri(3)">
+<i class="fa fa-lightbulb"></i>
+<h3>Level 3</h3>
+Junior Challenger
+</div>
+
+<div class="card" style="background:#8b5cf6" onclick="openMateri(4)">
+<i class="fa fa-book-open"></i>
+<h3>Level 4</h3>
+Advanced Challenger
+</div>
+
+<div class="card" style="background:#f59e0b" onclick="openMateri(5)">
+<i class="fa fa-trophy"></i>
+<h3>Level 5</h3>
+Senior Competitor
+</div>
+
+<div class="card" style="background:#ef4444" onclick="openMateri(6)">
+<i class="fa fa-award"></i>
+<h3>Level 6</h3>
+Elite Olympian
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PAGE MATERI -->
+
+<div id="pageMateri" class="page">
+
+<div class="back" onclick="openPage('pageLevel')">
+← Kembali
+</div>
+
+<h2>Materi Olimpiade</h2>
+
+<div class="search">
+<input type="text" id="search" placeholder="Cari materi..." onkeyup="searchMateri()">
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>No</th>
+<th>Materi</th>
+<th>Penjelasan</th>
+</tr>
+</thead>
+
+<tbody id="materiBody"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+function openPage(id){
+
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+
+document.getElementById(id).classList.add("active")
+
+}
+
+function openLevel(){
+openPage("pageLevel")
+}
+
+function openMateri(level){
+
+openPage("pageMateri")
+
+let body=document.getElementById("materiBody")
+
+body.innerHTML=""
+
+materi[level].forEach((m,i)=>{
+
+body.innerHTML+=`
+<tr>
+<td>${i+1}</td>
+<td>${m[0]}</td>
+<td>${m[1]}</td>
+</tr>
+`
+
+})
+
+}
+
+
+
+function searchMateri(){
+
+let key=document.getElementById("search").value.toLowerCase()
+
+let rows=document.querySelectorAll("#materiBody tr")
+
+rows.forEach(r=>{
+
+let text=r.innerText.toLowerCase()
+
+r.style.display=text.includes(key)?"":"none"
+
+})
+
+}
+
+
+
+const materi={
+
+1:[
+["Penjumlahan","Operasi dasar bilangan"],
+["Pengurangan","Operasi dasar bilangan"],
+["Perbandingan Bilangan","Lebih besar dan kecil"],
+["Pola Bilangan","Melanjutkan pola sederhana"],
+["Bangun Datar","Persegi segitiga lingkaran"],
+["Pengukuran","Panjang berat waktu"],
+["Logika Matematika","Soal logika sederhana"],
+["Urutan Bilangan","Mengurutkan bilangan"],
+["Pengelompokan","Klasifikasi bentuk"],
+["Soal Cerita","Aplikasi operasi dasar"]
+],
+
+2:[
+["Bilangan Cacah","Operasi hitung lengkap"],
+["Faktor","Faktor bilangan"],
+["Kelipatan","Kelipatan bilangan"],
+["FPB","Faktor persekutuan terbesar"],
+["KPK","Kelipatan persekutuan terkecil"],
+["Pecahan","Operasi pecahan"],
+["Bangun Datar","Keliling dan luas"],
+["Pola Bilangan","Pola matematika"],
+["Koordinat","Koordinat dasar"],
+["Logika","Soal strategi"]
+],
+
+3:[
+["Bilangan Bulat","Operasi positif negatif"],
+["Aljabar Dasar","Variabel"],
+["Persamaan","Persamaan linear"],
+["Perbandingan","Rasio"],
+["Peluang","Konsep peluang"],
+["Statistika","Diagram data"],
+["Bangun Datar","Sudut"],
+["Transformasi","Refleksi translasi"],
+["Pola Bilangan","Barisan"],
+["Logika Olimpiade","Problem solving"]
+],
+
+4:[
+["Persamaan Linear","PLSV"],
+["Sistem Persamaan","SPLDV"],
+["Barisan Aritmatika","Pola angka"],
+["Bangun Ruang","Volume"],
+["Koordinat Kartesius","Grafik"],
+["Peluang","Probabilitas"],
+["Statistika","Rata rata median"],
+["Logika Matematika","Strategi"],
+["Teori Bilangan","Bilangan prima"],
+["Permasalahan Olimpiade","Problem solving"]
+],
+
+5:[
+["Fungsi","Relasi fungsi"],
+["Persamaan Kuadrat","Faktor kuadrat"],
+["Trigonometri","Sin cos tan"],
+["Logaritma","Log dasar"],
+["Barisan","Geometri"],
+["Kombinatorika","Aturan pencacahan"],
+["Permutasi","Permutasi"],
+["Kombinasi","Kombinasi"],
+["Peluang","Probabilitas"],
+["Geometri","Teorema"]
+],
+
+6:[
+["Teori Bilangan","Modulo"],
+["Kongruensi","Kongruensi bilangan"],
+["Geometri Olimpiade","Teorema klasik"],
+["Inequality","Ketaksamaan"],
+["Fungsi Lanjut","Analisis fungsi"],
+["Kombinatorika Lanjut","Counting"],
+["Graph Theory","Graf sederhana"],
+["Probabilitas","Distribusi"],
+["Aljabar Olimpiade","Identitas"],
+["Problem Solving","Strategi lanjutan"]
+]
+
+}
+
+</script>
+
+</body>
+</html>

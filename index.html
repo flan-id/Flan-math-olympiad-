@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Flan Mathematics Olympiad | Olimpiade Matematika Nasional</title>
+
+<meta name="description" content="Flan Mathematics Olympiad adalah kompetisi matematika nasional terkurasi SIMT PUSPRESNAS untuk siswa SD SMP SMA Indonesia">
+<meta name="keywords" content="olimpiade matematika nasional, lomba matematika indonesia, FMO, flan olympiad">
+<meta name="author" content="Flan Olympiad">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f6f7ff;
+}
+
+section{
+padding:50px 20px;
+}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px;
+background:linear-gradient(90deg,#4f46e5,#06b6d4);
+color:white;
+}
+
+header img{
+height:40px;
+}
+
+.menu-btn{
+font-size:26px;
+cursor:pointer;
+}
+
+/* MENU */
+/* OVERLAY */
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.35);
+backdrop-filter:blur(6px);
+opacity:0;
+pointer-events:none;
+transition:0.3s;
+z-index:9998;
+}
+
+.overlay.active{
+opacity:1;
+pointer-events:auto;
+}
+
+/* MENU POPUP */
+
+.menu{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0.9);
+width:90%;
+max-width:520px;
+max-height:80vh;
+background:white;
+border-radius:18px;
+box-shadow:0 25px 60px rgba(0,0,0,0.25);
+padding:20px;
+overflow:auto;
+opacity:0;
+pointer-events:none;
+transition:all 0.35s ease;
+z-index:9999;
+}
+
+.menu.active{
+opacity:1;
+pointer-events:auto;
+transform:translate(-50%,-50%) scale(1);
+}
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+.menu-card{
+padding:20px;
+border-radius:12px;
+color:white;
+text-align:center;
+font-weight:bold;
+}
+
+.menu-card i{
+font-size:24px;
+display:block;
+margin-bottom:10px;
+}
+
+.close{
+font-size:25px;
+cursor:pointer;
+margin-bottom:20px;
+}
+
+/* BUTTON */
+
+.btn{
+padding:12px 18px;
+border-radius:8px;
+font-weight:bold;
+display:flex;
+align-items:center;
+gap:8px;
+text-decoration:none;
+min-width:170px;
+justify-content:center;
+}
+
+.primary{
+background:#6366f1;
+color:white;
+}
+
+.secondary{
+background:#10b981;
+color:white;
+}
+
+/* HERO */
+
+.hero{
+text-align:center;
+background:#ffffff;
+}
+
+.hero-buttons{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:12px;
+margin-top:20px;
+}
+
+/* COUNTDOWN */
+
+.countdown{
+background:#fde68a;
+text-align:center;
+}
+
+.timer{
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:nowrap;
+}
+
+.time{
+background:white;
+padding:15px;
+border-radius:10px;
+width:70px;
+text-align:center;
+}
+
+/* Statistik olimpiade */
+
+.stats-section{
+background:linear-gradient(135deg,#1e3a8a,#2563eb);
+color:white;
+padding:80px 20px;
+text-align:center;
+}
+
+.stats-desc{
+max-width:600px;
+margin:auto;
+margin-bottom:50px;
+opacity:0.9;
+}
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:30px;
+max-width:900px;
+margin:auto;
+}
+
+.stat-card{
+background:rgba(255,255,255,0.1);
+padding:40px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+transition:0.3s;
+}
+
+.stat-card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+.stat-icon{
+font-size:50px;
+margin-bottom:15px;
+}
+
+.stat-card h3{
+font-size:40px;
+margin:10px 0;
+font-weight:bold;
+}
+
+/* GRID CARD */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+padding:20px;
+border-radius:12px;
+color:white;
+}
+
+.card i{
+font-size:28px;
+margin-bottom:10px;
+}
+
+.card:hover{
+transform: translateY(-10px);
+box-shadow:0 15px 30px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+
+/* CATEGORY */
+
+.category{
+background:#ecfeff;
+}
+
+/* PROFILE */
+
+.profile{
+background:#e0e7ff;
+text-align:center;
+}
+
+/* CONTACT */
+
+.contact{
+background:#dcfce7;
+}
+
+.contact li{
+list-style:none;
+margin:8px 0;
+}
+
+/* FOOTER */
+
+footer{
+background:#1e293b;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+/* WHATSAPP FLOAT */
+
+.wa{
+position:fixed;
+right:20px;
+bottom:20px;
+background:#25D366;
+color:white;
+padding:12px 18px;
+border-radius:30px;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* ANIMATION */
+
+.fade{
+animation:fade 1s;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px)}
+to{opacity:1; transform:translateY(0)}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<img src="logo1.png">
+<h3>FLAN MATHEMATICS OLYMPIAD</h3>
+<div class="menu-btn" onclick="openMenu()">☰</div>
+
+</header>
+
+<div style="text-align:center;font-size:13px;padding:5px">
+Part of PT Gilang Aksara Cendekia
+</div>
+
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<!-- MENU -->
+<div class="menu" id="menu">
+
+<div class="close" onclick="closeMenu()">✖</div>
+
+<div class="menu-grid">
+
+<a href="daftar.html" class="menu-card" style="background:#6366f1">
+<i class="fa fa-user-plus"></i>
+Daftar Kompetisi
+</a>
+
+<a href="login.html" class="menu-card" style="background:#10b981">
+<i class="fa fa-right-to-bracket"></i>
+Login Ujian
+</a>
+
+<a href="panduan.html" class="menu-card" style="background:#f59e0b">
+<i class="fa fa-book"></i>
+buku Panduan
+</a>
+
+<a href="kp.html" class="menu-card" style="background:#ef4444">
+<i class="fa fa-bullhorn"></i>
+Pengumuman
+</a>
+
+<a href="infokurasi.html" class="menu-card" style="background:#0ea5e9">
+<i class="fa fa-award"></i>
+Info Kurasi
+</a>
+
+<a href="mt.html" class="menu-card" style="background:#14b8a6">
+<i class="fa fa-brain"></i>
+Materi
+</a>
+
+<a href="pp.html" class="menu-card" style="background:#8b5cf6">
+<i class="fa fa-trophy"></i>
+Publikasi Prestasi
+</a>
+
+<a href="fc.html" class="menu-card" style="background:#22c55e">
+<i class="fa fa-circle-question"></i>
+FAQ Center
+</a>
+
+<a href="kpp.html" class="menu-card" style="background:#06b6d4">
+<i class="fa fa-phone"></i>
+Kontak Panitia
+</a>
+
+<a href="tk.html" class="menu-card" style="background:#f43f5e">
+<i class="fa fa-building"></i>
+Tentang Kami
+</a>
+
+<a href="s&k.html" class="menu-card" style="background:#84cc16">
+<i class="fa fa-file"></i>
+Syarat & Ketentuan
+</a>
+
+<a href="k3p.html" class="menu-card" style="background:#6366f1">
+<i class="fa fa-shield"></i>
+Kebijakan Privasi
+</a>
+
+</div>
+</div>
+
+
+<!-- HERO -->
+
+<section class="hero fade">
+
+<h2>Flan Mathematics Olympiad</h2>
+
+<h3>Kompetisi Matematika Bergengsi untuk Generasi Juara Indonesia 🏆</h3>
+
+<p>
+Ribuan pelajar berbakat dari seluruh Indonesia akan berkumpul dalam satu ajang.
+Bukan sekadar lomba — ini adalah tempat lahirnya para juara masa depan.
+</p>
+
+<p>
+Jika kamu percaya bahwa kemampuanmu lebih dari sekadar nilai di kelas,
+inilah saatnya membuktikannya. Tunjukkan logika, strategi, dan kecerdasanmu
+di panggung kompetisi matematika nasional.
+</p>
+
+<p>
+✨ Kesempatan meraih prestasi nasional<br>
+✨ Sertifikat & penghargaan bergengsi<br>
+✨ Pengalaman olimpiade yang menantang dan membanggakan
+</p>
+
+<p class="highlight">
+⚠️ Pendaftaran terbatas. Jangan sampai kamu hanya menjadi penonton
+ketika teman-temanmu menjadi juara.
+</p>
+
+<div class="hero-buttons">
+
+<a href="daftar.html" class="menu-card" style="background:#6366f1">
+<i class="fa fa-user-plus"></i>
+Daftar Kompetisi
+</a>
+
+<a href="panduan.html" class="menu-card" style="background:#f59e0b">
+<i class="fa fa-book"></i>
+baca buku Panduan
+</a>
+
+</div>
+
+</section>
+
+
+<!-- COUNTDOWN -->
+
+<section class="countdown">
+
+<h2>Hitung Mundur Penutupan Pendaftaran</h2>
+
+<div class="timer" id="timer">
+
+<div class="time">
+<span id="hari">0</span><br>Hari
+</div>
+
+<div class="time">
+<span id="jam">0</span><br>Jam
+</div>
+
+<div class="time">
+<span id="menit">0</span><br>Menit
+</div>
+
+<div class="time">
+<span id="detik">0</span><br>Detik
+</div>
+
+</div>
+
+<div id="tutup" style="margin-top:15px;font-weight:bold;color:red"></div>
+
+</section>
+
+<!-- STATISTIK OLIMPIADE -->
+
+<section class="stats-section">
+
+<h2>Statistik Olimpiade</h2>
+
+<p class="stats-desc">
+Jumlah peserta terus bertambah dari berbagai sekolah dan provinsi di Indonesia.
+Jadilah bagian dari generasi juara berikutnya.
+</p>
+
+<div class="stats-grid">
+
+<div class="stat-card">
+<i class="fa fa-users stat-icon"></i>
+<h3 id="peserta">1527</h3>
+<p>Peserta Olimpiade terdaftar</p>
+</div>
+
+<div class="stat-card">
+<i class="fa fa-school stat-icon"></i>
+<h3 id="sekolah">586</h3>
+<p>Sekolah Berpartisipasi</p>
+</div>
+
+<div class="stat-card">
+<i class="fa fa-map stat-icon"></i>
+<h3 id="provinsi">28</h3>
+<p>Provinsi</p>
+</div>
+
+</div>
+
+<div style="text-align:center;font-size:13px;padding:5px">
+statistik diperbarui secara real-time!
+</div>
+
+</section>
+
+<!-- KEUNGGULAN -->
+
+<section style="background:#dbeafe">
+
+<h2>Kenapa harus ikut Flan Mathematics Olympiad?</h2>
+
+<p style="text-align:center; max-width:700px; margin:auto">
+Bukan sekadar lomba matematika biasa. Flan Mathematics Olympiad dirancang
+menjadi ajang kompetisi nasional yang kredibel, profesional, dan memberi
+dampak nyata bagi prestasi pelajar Indonesia.
+</p>
+
+<div class="grid">
+
+<div class="card" style="background:#60a5fa">
+<i class="fa fa-award"></i>
+<h3>Lomba Nasional Bergengsi</h3>
+<p>Diikuti oleh pelajar dari berbagai provinsi di Indonesia dalam kompetisi matematika tingkat nasional.</p>
+</div>
+
+<div class="card" style="background:#34d399">
+<i class="fa fa-shield-halved"></i>
+<h3>Lembaga Legal & Resmi</h3>
+<p>Diselenggarakan oleh lembaga yang memiliki legalitas resmi dan terdaftar di kementrian hukum dan HAM.</p>
+</div>
+
+<div class="card" style="background:#22c55e">
+<i class="fa fa-landmark"></i>
+<h3>Terkurasi SIMT Puspresnas</h3>
+<p>Kompetisi matematika yang terkurasi Sistem Informasi Manajemen Talenta (SIMT) Puspresnas.</p>
+</div>
+
+<div class="card" style="background:#fbbf24">
+<i class="fa fa-trophy"></i>
+<h3>Hadiah Jutaan Rupiah</h3>
+<p>Pemenang berkesempatan meraih hadiah total jutaan rupiah serta penghargaan juara nasional.</p>
+</div>
+
+<div class="card" style="background:#a78bfa">
+<i class="fa fa-certificate"></i>
+<h3>Sertifikat Nasional</h3>
+<p>Semua peserta mendapatkan e-sertifikat nasional yang dapat digunakan sebagai portofolio prestasi.</p>
+</div>
+
+<div class="card" style="background:#fb7185">
+<i class="fa fa-user-graduate"></i>
+<h3>Peluang Beasiswa</h3>
+<p>Peserta terbaik berkesempatan mengikuti seleksi program beasiswa pendidikan yang diselenggarakan tahunan oleh Flan olympiad part of PT Gilang aksara cendekia</p>
+</div>
+
+<div class="card" style="background:#38bdf8">
+<i class="fa fa-brain"></i>
+<h3>Soal Standar Olimpiade</h3>
+<p>Soal dirancang dengan standar olimpiade untuk melatih logika, strategi, dan kemampuan problem solving.</p>
+</div>
+
+<div class="card" style="background:#38bdf8">
+<i class="fa fa-brain"></i>
+<h3>puluhan hadiah menarik & gratis*!</h3>
+<p>dapatkan puluhan hadiah keren dan menarik untuk semua peserta secara gratis!*</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- HADIAH -->
+
+<section style="background:#fde68a">
+
+<h2>Hadiah & Benefit Flan Mathematics Olympiad</h2>
+
+<p style="text-align:center;max-width:700px;margin:auto">
+Tidak hanya juara yang mendapatkan manfaat. Bahkan sejak babak penyisihan,
+setiap peserta akan mendapatkan berbagai fasilitas pembelajaran dan peluang
+prestasi nasional.
+</p>
+
+<div class="grid">
+
+<!-- PESERTA -->
+
+<div class="card" style="background:#f59e0b">
+<i class="fa fa-users"></i>
+<h3>Peserta (Babak Penyisihan)</h3>
+
+<p>
+✔ E-Sertifikat Peserta Nasional<br>
+✔ Seleksi Beasiswa EMAS<br>
+✔ Grup Koordinasi Peserta Nasional<br>
+✔ Akses Soal CBT Olimpiade<br>
+✔ Voucher Kompetisi Berikutnya<br>
+✔ Try Out OSN<br>
+</p>
+
+<p><b>✨ Seluruh fasilitas di atas GRATIS</b></p>
+
+</div>
+
+
+<!-- FINALIS -->
+
+<div class="card" style="background:#f97316">
+<i class="fa fa-star"></i>
+<h3>Grand Finalis (Babak Final)</h3>
+
+<p>
+✔ E-Piagam Finalis Nasional<br>
+✔ Seleksi Beasiswa EMAS<br>
+✔ Layanan Bantuan Kurasi Prestasi<br>
+✔ Akses Kumpulan Soal Olimpiade<br>
+✔ Voucher Kompetisi Berikutnya<br>
+✔ Try Out OSN
+</p>
+
+<p><b>✨ Seluruh fasilitas di atas GRATIS</b></p>
+
+</div>
+
+
+<!-- JUARA -->
+
+<div class="card" style="background:#ef4444">
+<i class="fa fa-trophy"></i>
+<h3>Juara & Medalis</h3>
+
+<p>
+✔ Seluruh fasilitas Grand Finalis<br>
+✔ Medali Olimpiade GRATIS<br>
+✔ Tabungan Pendidikan<br>
+✔ Trophy Juara<br>
+✔ Pelatihan Akademik<br>
+✔ Souvenir Sponsor<br>
+✔ Biaya Pengiriman GRATIS
+</p>
+
+<p style="font-size:13px">
+*Untuk peringkat teratas setiap bidang<br>
+**Untuk peringkat teratas setiap bidang
+</p>
+
+</div>
+
+</div>
+
+<br><br>
+
+<h2>Penghargaan Peringkat Nasional</h2>
+
+<div class="grid">
+
+<div class="card" style="background:#facc15">
+<h3>Peringkat 1 – 2</h3>
+<p>
+🥇 Medali Emas<br>
+💰 Tabungan Pendidikan Rp2.000.000<br>
+🎓 Beasiswa Pendidikan<br>
+🎁 Merchandise Eksklusif
+</p>
+</div>
+
+<div class="card" style="background:#d1d5db">
+<h3>Peringkat 3 – 5</h3>
+<p>
+🥈 Medali Perak<br>
+💰 Tabungan Pendidikan Rp1.000.000<br>
+🎓 Beasiswa Pendidikan<br>
+🎁 Merchandise
+</p>
+</div>
+
+<div class="card" style="background:#fb923c">
+<h3>Peringkat 6 – 10</h3>
+<p>
+🥉 Medali Perunggu<br>
+💰 Tabungan Pendidikan Rp500.000<br>
+🎓 Beasiswa Pendidikan<br>
+🎁 Merchandise
+</p>
+</div>
+
+<div class="card" style="background:#60a5fa">
+<h3>Peringkat 11 – 20</h3>
+<p>
+🏅 Honorable Mention<br>
+💰 Tabungan Pendidikan Rp300.000<br>
+🎓 Beasiswa Pendidikan<br>
+🎁 Merchandise
+</p>
+</div>
+
+</div>
+
+<br><br>
+
+<h2>Kuis Mingguan (12 Pekan)</h2>
+
+<div class="card" style="background:#38bdf8;max-width:500px;margin:auto">
+
+<p style="text-align:center">
+
+🎯 Kuis Matematika setiap minggu<br><br>
+
+💰 Saldo e-Wallet Rp35.000<br>
+untuk <b>3 pemenang setiap minggu</b>
+
+<br><br>
+
+Total berlangsung selama <b>12 minggu</b> sebelum babak final.
+
+</p>
+
+</div>
+
+</section>
+
+
+<!-- TIMELINE -->
+
+<section style="background:#e0f2fe;text-align:center">
+
+<h2>Tanggal Kegiatan</h2>
+
+<img src="timeline.png" style="width:100%;max-width:700px;border-radius:10px">
+
+</section>
+
+
+<!-- KATEGORI -->
+
+<section class="category">
+
+<h2>Pilih Arena Kompetisimu</h2>
+
+<p style="text-align:center; max-width:700px; margin:auto">
+Flan Mathematics Olympiad membuka kesempatan bagi pelajar dari berbagai jenjang
+pendidikan untuk berkompetisi sesuai tingkat kemampuan mereka.
+Setiap level dirancang dengan standar soal yang berbeda sehingga kompetisi
+menjadi lebih adil, menantang, dan bermakna.
+</p>
+
+<div class="grid">
+
+<div class="card" style="background:#06b6d4">
+<i class="fa fa-child"></i>
+<h3>Level 1 — Young Explorer</h3>
+<p>
+Untuk siswa kelas 1–3 SD.<br>
+Langkah pertama mengenal dunia olimpiade matematika.
+</p>
+</div>
+
+<div class="card" style="background:#22c55e">
+<i class="fa fa-school"></i>
+<h3>Level 2 — Rising Thinker</h3>
+<p>
+Untuk siswa kelas 4–6 SD.<br>
+Mulai mengasah logika dan strategi pemecahan masalah.
+</p>
+</div>
+
+<div class="card" style="background:#6366f1">
+<i class="fa fa-book"></i>
+<h3>Level 3 — Junior Challenger</h3>
+<p>
+Untuk siswa kelas 7–8 SMP.<br>
+Tantangan olimpiade mulai meningkat dengan soal logika tingkat lanjut.
+</p>
+</div>
+
+<div class="card" style="background:#8b5cf6">
+<i class="fa fa-book-open"></i>
+<h3>Level 4 — Advanced Challenger</h3>
+<p>
+Untuk siswa kelas 9 SMP.<br>
+Persiapan menuju kompetisi matematika tingkat lebih tinggi.
+</p>
+</div>
+
+<div class="card" style="background:#f59e0b">
+<i class="fa fa-user-graduate"></i>
+<h3>Level 5 — Senior Competitor</h3>
+<p>
+Untuk siswa kelas 10–11 SMA.<br>
+Soal dirancang mendekati standar olimpiade internasional.
+</p>
+</div>
+
+<div class="card" style="background:#ef4444">
+<i class="fa fa-award"></i>
+<h3>Level 6 — Elite Olympian</h3>
+<p>
+Untuk siswa kelas 12 SMA.<br>
+Level tertinggi bagi peserta yang siap bersaing menjadi juara nasional hingga internasional.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PROFIL -->
+
+<section class="profile" style="display:flex; gap:20px; align-items:center; margin-bottom:20px;">
+  <img src="logo.jpg" style="height:90px;">
+  <img src="logo1.png" style="height:90px;">
+</section>
+
+<h2>Tentang Flan Olympiad</h2>
+
+<p>
+<b>Flan Olympiad</b> adalah penyelenggara kompetisi akademik tingkat nasional
+yang berfokus pada pengembangan potensi pelajar Indonesia dalam bidang
+matematika, sains, dan teknologi.
+</p>
+
+<p>
+Kompetisi yang diselenggarakan dirancang dengan standar olimpiade nasional hingga internasional
+untuk melatih kemampuan berpikir logis, analitis, dan problem solving
+peserta didik dari berbagai jenjang pendidikan.
+</p>
+
+<p>
+Flan Olympiad diselenggarakan oleh lembaga pendidikan yang
+<b>memiliki legalitas resmi dan terdaftar secara hukum di Indonesia</b>,
+serta berkomitmen menyelenggarakan kompetisi akademik yang
+transparan, profesional, dan berkualitas.
+</p>
+
+<p>
+Program kompetisi yang dikembangkan juga diarahkan untuk
+mendukung pengembangan talenta pelajar nasional serta
+disiapkan mengikuti standar kurasi <b>Sistem Informasi Manajemen
+Talenta (SIMT) Puspresnas</b>.
+</p>
+
+<p>
+Melalui berbagai kompetisi akademik yang inovatif dan berkualitas,
+Flan Olympiad berkomitmen menjadi wadah bagi pelajar Indonesia
+untuk mengembangkan prestasi, memperluas pengalaman kompetisi,
+serta melahirkan generasi juara masa depan.
+</p>
+
+</section>
+
+
+
+<!-- KONTAK -->
+
+<section class="contact">
+
+<h2>Kontak Kami</h2>
+
+<ul>
+
+<li><i class="fa-brands fa-whatsapp"></i> 083832328009</li>
+
+<li><i class="fa-brands fa-instagram"></i> @flan_olympiad.idn</li>
+
+<li><i class="fa-brands fa-tiktok"></i> @flan_olympiad.id</li>
+
+<li><i class="fa-brands fa-youtube"></i> flan olympiad</li>
+
+<li><i class="fa-brands fa-facebook"></i> flan olympiad</li>
+
+<li><i class="fa-solid fa-globe"></i> flan-olympiad.gac.com</li>
+
+<li><i class="fa-solid fa-envelope"></i> cs_gac.idn@yahoo.com</li>
+
+</ul>
+
+</section>
+
+
+<footer>
+
+Copyright © Flan Olympiad 2026  
+<br>
+Part of PT Gilang Aksara Cendekia
+
+</footer>
+
+
+<a class="wa" href="https://wa.me/6283832328009">
+<i class="fa-brands fa-whatsapp"></i> Hubungi Admin
+</a>
+
+
+<script>
+
+// =======================
+// MENU MOBILE
+// =======================
+
+function openMenu(){
+const menu = document.getElementById("menu")
+const overlay = document.getElementById("overlay")
+
+menu.classList.add("active")
+overlay.classList.add("active")
+}
+
+function closeMenu(){
+const menu = document.getElementById("menu")
+const overlay = document.getElementById("overlay")
+
+menu.classList.remove("active")
+overlay.classList.remove("active")
+}
+
+// =======================
+// COUNTDOWN PENDAFTARAN
+// =======================
+
+const target = new Date("May 23, 2026 23:59:00").getTime();
+
+const countdown = setInterval(function(){
+
+const now = new Date().getTime();
+const diff = target - now;
+
+if(diff <= 0){
+
+clearInterval(countdown);
+
+const timer = document.getElementById("timer");
+if(timer) timer.style.display = "none";
+
+const tutup = document.getElementById("tutup");
+if(tutup) tutup.innerHTML = `Yah... pendaftaran telah ditutup! 🚪
+Terima kasih atas antusiasmenya. Sampai jumpa di Flan Mathematics Olympiad tahun depan! 🏆`;
+
+return;
+}
+
+const d = Math.floor(diff/(1000*60*60*24));
+const h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+const m = Math.floor((diff%(1000*60*60))/(1000*60));
+const s = Math.floor((diff%(1000*60))/1000);
+
+const hari = document.getElementById("hari");
+const jam = document.getElementById("jam");
+const menit = document.getElementById("menit");
+const detik = document.getElementById("detik");
+
+if(hari) hari.innerText = d;
+if(jam) jam.innerText = h;
+if(menit) menit.innerText = m;
+if(detik) detik.innerText = s;
+
+},1000);
+// =======================
+// STATISTIK OLIMPIADE
+// =======================
+
+let peserta = 1527
+let sekolah = 350
+let provinsi = 28
+
+function updateStats(){
+
+const pesertaEl = document.getElementById("peserta")
+const sekolahEl = document.getElementById("sekolah")
+const provinsiEl = document.getElementById("provinsi")
+
+if(pesertaEl) pesertaEl.innerText = peserta
+if(sekolahEl) sekolahEl.innerText = sekolah
+if(provinsiEl) provinsiEl.innerText = provinsi
+
+}
+
+updateStats()
+
+
+// peserta +5 setiap 10 menit
+setInterval(()=>{
+peserta += 5
+updateStats()
+},600000)
+
+
+// sekolah +2 setiap 50 menit
+setInterval(()=>{
+sekolah += 2
+updateStats()
+},3000000)
+
+
+// provinsi +1 setiap 160 menit (maks 30)
+const provTimer = setInterval(()=>{
+if(provinsi < 30){
+provinsi += 1
+updateStats()
+}else{
+clearInterval(provTimer)
+}
+},9600000)
+
+</script>
+
+</script>
+
+</body>
+</html>
